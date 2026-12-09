@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>What's New? Highlighting novel information in repetitive content</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<header class="top">
+  <div class="brand">What's New?</div>
+  <div class="tagline">Paste an earlier and an updated version. See only what changed, in context.</div>
+</header>
+
+<main>
+  <section class="inputs" aria-label="Documents to compare">
+    <div class="field">
+      <label for="old">Earlier version</label>
+      <textarea id="old" spellcheck="false" placeholder="Paste the version you already read"></textarea>
+    </div>
+    <div class="field">
+      <label for="new">Updated version</label>
+      <textarea id="new" spellcheck="false" placeholder="Paste the new version"></textarea>
+    </div>
+    <div class="actions">
+      <select id="example" aria-label="Load an example">
+        <option value="">Load an example…</option>
+      </select>
+      <button id="swap" class="ghost" title="Swap the two versions">⇄ Swap</button>
+      <button id="compare" class="primary">Compare</button>
+    </div>
+  </section>
+
+  <section id="results" class="results" hidden aria-live="polite">
+    <div class="toolbar">
+      <div class="summary" id="summary"></div>
+      <div class="controls">
+        <label class="toggle"><input type="checkbox" id="onlyUpdates"> Show updates only</label>
+        <label class="slider" title="How similar a sentence must be to an earlier one to count as repeated">
+          Match strictness
+          <input type="range" id="threshold" min="0.2" max="0.9" step="0.05" value="0.5">
+          <output id="thresholdOut">0.50</output>
+        </label>
+        <button id="next" class="ghost" title="Jump to the next update (N)">Next update ↓</button>
+      </div>
+    </div>
+
+    <div class="legend">
+      <span class="lg new">New</span> sentence not in the earlier version
+      <span class="lg changed">Changed</span> same sentence, different detail (hover to see the earlier wording)
+      <span class="lg repeated">Repeated</span> already read, faded
+    </div>
+
+    <article id="doc" class="doc"></article>
+
+    <div id="removedBox" class="removed" hidden>
+      <h3>No longer in the updated version</h3>
+      <ul id="removed"></ul>
+    </div>
+  </section>
+</main>
+
+<div id="tip" class="tip" role="tooltip" hidden></div>
+
+<footer>CSE 518 final project prototype · all processing happens in this page, nothing is uploaded</footer>
+
+<script src="js/compare.js"></script>
+<script src="data/pairs.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>

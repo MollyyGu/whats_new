@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>What's New? JS / Python parity check</title>
+<style>
+  body { font: 15px/1.5 -apple-system, Segoe UI, sans-serif; margin: 30px; color: #1f2328; }
+  .ok { color: #15803d; font-weight: 700; } .bad { color: #b91c1c; font-weight: 700; }
+  td, th { padding: 2px 10px; border-bottom: 1px solid #eee; text-align: left; }
+</style>
+</head>
+<body>
+<h1>Parity check</h1>
+<p>Runs <code>js/compare.js</code> on every sentence of <code>data/pairs.json</code> and compares the labels with the
+Python output that <code>eval/evaluate.py</code> wrote to <code>results/predictions.js</code>.</p>
+<p id="out">Running…</p>
+<table id="tbl"></table>
+<script src="../js/compare.js"></script>
+<script src="../data/pairs.js"></script>
+<script src="../results/predictions.js"></script>
+<script>
+  var total = 0, diff = [];
+  window.WN_PAIRS.forEach(function (p) {
+    var js = WhatsNew.compare(p.old, p.new.map(function (x) { return x[0]; })).map(function (r) { return r.label; });
+    var py = window.WN_PY_PRED[p.id];
+    js.forEach(function (l, i) { total++; if (l !== py[i]) diff.push([p.id, p.new[i][0], py[i], l]); });
+  });
+  document.getElementById("out").innerHTML = diff.length
+    ? '<span class="bad">' + diff.length + " of " + total + " sentences differ</span>"
+    : '<span class="ok">All ' + total + " sentences agree.</span>";
+  document.getElementById("tbl").innerHTML = diff.length
+    ? "<tr><th>Pair</th><th>Sentence</th><th>Python</th><th>JS</th></tr>" +
+      diff.map(function (d) { return "<tr><td>" + d.join("</td><td>") + "</td></tr>"; }).join("") : "";
+  window.PARITY = { total: total, differ: diff.length };
+</script>
+</body>
+</html>
