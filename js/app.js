@@ -1,12 +1,12 @@
-/* What's New? interface. Depends on js/compare.js (window.WhatsNew)
- * and data/pairs.js (window.WN_PAIRS, the evaluation dataset). */
+// UI for What's New?. The comparison logic is in js/compare.js,
+// and the example documents come from data/pairs.js.
 (function () {
   "use strict";
   var WN = window.WhatsNew;
   var $ = function (id) { return document.getElementById(id); };
 
-  // A longer, multi-paragraph demo that mixes every kind of update.
-  // It is not part of the evaluation dataset.
+  // Default example shown when the page opens. It has new, changed and
+// repeated sentences, and is separate from the 30 test pairs.
   var DEMO = {
     title: "Demo: winter storm notice (all update types)",
     old:
@@ -21,7 +21,7 @@
 
   var state = { oldS: [], paras: [], results: [], focus: -1 };
 
-  // ---------- examples ----------
+  // Example menu
   function fillExamples() {
     var sel = $("example");
     var o = document.createElement("option");
@@ -51,11 +51,11 @@
     }
   }
 
-  // ---------- compare + render ----------
+  // Run the comparison and show the result
   function run() {
     var oldText = $("old").value, newText = $("new").value;
     state.oldS = WN.splitSentences(oldText);
-    // keep paragraph structure of the updated version for display
+    // split by paragraph first so the output keeps the original layout
     state.paras = newText.split(/\n+/).map(function (l) { return WN.splitSentences(l); })
       .filter(function (p) { return p.length; });
     var flat = [].concat.apply([], state.paras);
@@ -92,7 +92,7 @@
     res.forEach(function (r) { counts[r.label]++; });
     var removed = WN.removedSentences(state.oldS, res);
 
-    // summary chips
+  // counts shown above the text
     var chips = [];
     if (counts.new) chips.push('<span class="chip new"><b>' + counts.new + "</b> new</span>");
     if (counts.changed) chips.push('<span class="chip changed"><b>' + counts.changed + "</b> changed</span>");
@@ -109,7 +109,8 @@
         html += "<p>" + parts.join(" ") + "</p>";
       });
     } else {
-      // updates only: each update on its own line, repeated runs collapsed to a count
+      // compact view: show only new/changed sentences and replace each run
+// of repeated ones with a short "N hidden" line
       var run = 0;
       var flush = function () {
         if (run) html += '<span class="gap" style="display:block">· ' + run + " repeated sentence" + (run > 1 ? "s" : "") + " hidden ·</span>";
@@ -133,7 +134,7 @@
     $("results").hidden = false;
   }
 
-  // ---------- tooltip: why did the system decide this? ----------
+ // Hover text that explains each label
   function tipFor(r) {
     var pct = function (x) { return Math.round(x * 100) + "%"; };
     if (r.label === "new") {
@@ -169,10 +170,11 @@
     el.scrollIntoView({ behavior: "smooth", block: "center" });
   }
 
-  // ---------- wiring ----------
+ // Set up the page and connect the buttons
   fillExamples();
   loadExample("demo");
-  // ?run=1 compares on load; &view=updates opens the updates-only view (handy for demos and screenshots)
+  // URL options: ?run=1 runs the comparison right away,
+// &view=updates opens the compact view
   var qs = new URLSearchParams(location.search);
   if (qs.get("run")) {
     if (qs.get("view") === "updates") $("onlyUpdates").checked = true;
