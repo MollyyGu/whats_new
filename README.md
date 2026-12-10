@@ -14,6 +14,9 @@ changes.
 
 ![Full view](docs/img/full_view.jpg)
 
+**Demo video (3 min):** [docs/demo.mp4](docs/demo.mp4)  
+**Final report:** [docs/report.pdf](docs/report.pdf)
+
 ## Running it
 
 No build step and no dependencies. Open `index.html` in any modern browser
@@ -74,8 +77,8 @@ whats-new/
 │   ├── predictions.js    Python labels, read by check_parity.html
 │   └── threshold_sweep.png
 └── docs/
-    ├── report.md         the final report (source; report.css styles the PDF)
-    ├── demo_script.md    script for the 3-minute demo video
+    ├── report.pdf        the final report
+    ├── demo.mp4          the demo video
     └── img/              screenshots
 ```
 
@@ -122,4 +125,4 @@ Every sentence of the updated version is labeled `R` (repeated), `N` (new) or
 | Word overlap only | 0.96 | 0.68 | 0.79 |
 | **What's New?** (overlap + detail check) | **0.97** | **0.88** | **0.92** |
 
-See `results/metrics.md` for each group and `docs/report.md` for the discussion.
+See `results/metrics.md` for each group and `docs/report.pdf` for the discussion.
