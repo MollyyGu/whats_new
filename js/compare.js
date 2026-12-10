@@ -1,6 +1,6 @@
-/* What's New? sentence comparison.
- * Same method as eval/whatsnew.py (the evaluation uses the Python copy;
- * eval/check_parity.html confirms that the two agree on every sentence).
+/* Sentence comparison for What's New?.
+ * eval/whatsnew.py uses the same method in Python for the evaluation,
+ * and eval/check_parity.html checks that both give the same labels.
  */
 (function (root) {
   "use strict";
@@ -101,8 +101,8 @@
     });
   }
 
-  /* Word-level diff (LCS) used only by the interface, to mark which words of a
-   * "changed" sentence differ from the earlier sentence it was matched to. */
+  /* Find which words differ between a changed sentence and its earlier
+ * version, so the interface can underline them. Does not affect labels. */
   function wordDiff(oldS, newS) {
     var a = oldS.split(/(\s+)/), b = newS.split(/(\s+)/);
     var norm = function (w) { return w.toLowerCase().replace(/[^a-z0-9:]/g, ""); };
@@ -122,7 +122,7 @@
     return out;
   }
 
-  /* Earlier sentences that no updated sentence was matched to. */
+ /* Old sentences that don't match anything in the new version. */
   function removedSentences(oldSentences, results) {
     var used = new Set();
     results.forEach(function (r) { if (r.label !== "new") used.add(r.match); });
